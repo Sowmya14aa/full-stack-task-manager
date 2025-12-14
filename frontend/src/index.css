@@ -1,0 +1,205 @@
+/* =====================================================
+   1. GLOBAL SETTINGS
+   ===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-main: #0f172a;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --text-main: #ffffff;
+  --text-muted: #c7d2fe;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  /* Deep Blue Professional Background */
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: var(--text-main);
+  background-attachment: fixed;
+}
+
+/* =====================================================
+   2. AUTH (LOGIN / SIGNUP) - CENTERED & GLASS
+   ===================================================== */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  width: 100%;
+  max-width: 420px;
+  padding: 45px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+.auth-card h2 {
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: white;
+}
+
+/* --- AUTH INPUTS (The Light Blue Background) --- */
+.auth-card .form-control {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-radius: 30px; /* Pill Shape */
+  border: 1px solid transparent;
+  
+  /* 👇 THIS IS THE LIGHT BLUE COLOR YOU WANTED */
+  background: #eff6ff !important; 
+  color: #0f172a !important; /* Dark text */
+  font-size: 0.95rem;
+}
+
+.auth-card .form-control:focus {
+  outline: none;
+  background: white !important;
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.3);
+}
+
+/* Auth Buttons */
+.auth-card .btn-primary {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  background: var(--primary); /* Purple/Blue Brand Color */
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.auth-card .btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+/* Links */
+.auth-card p {
+  margin-top: 22px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.auth-card a {
+  color: #a5b4fc;
+  font-weight: 500;
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+/* =====================================================
+   3. DASHBOARD (FIXED ALIGNMENT)
+   ===================================================== */
+/* We remove .dashboard-wrapper because it was causing confusion.
+   Instead, we center the container directly. */
+
+.dashboard-container {
+  /* 👇 CENTERING MAGIC */
+  margin: 60px auto; /* 60px from top, AUTO left/right centers it */
+  width: 90%;        /* Responsive width */
+  max-width: 1100px; /* Max width */
+
+  background: rgba(255,255,255,0.96); /* Solid White */
+  color: #0f172a;    /* Dark Text */
+
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Action Bar */
+.action-bar {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+/* Dashboard Inputs */
+.dashboard-container .form-control {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #24251f;
+  background: #eff0f1;
+  width: 100%;
+}
+
+/* Dashboard Buttons */
+.dashboard-container .btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  color: white;
+  transition: transform 0.1s;
+}
+.dashboard-container .btn:active { transform: scale(0.98); }
+
+.btn-primary { background: var(--primary); }
+.btn-danger  { background: #ef4444; }
+
+/* =====================================================
+   4. TABLE STYLES
+   ===================================================== */
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.task-table th {
+  padding: 15px;
+  text-align: left;
+  font-size: 0.85rem;
+  color: #64748b;
+  border-bottom: 2px solid #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.task-table td {
+  padding: 15px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.status-completed { background:  #fef3c7; color: #085927; }
+.status-pending   { background: #fef3c7; color: #92400e; }
